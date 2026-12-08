@@ -1,1 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brandname — Your Tagline Here</title>
+<meta name="description" content="A short description of your business for search engines.">
+<style>
+/* ==========================================================
+   THEME — edit these variables to re-brand the whole site
+   ========================================================== */
+:root{
+  --brand:#3b5bdb;          /* primary color */
+  --brand-dark:#2f49b0;
+  --accent:#f59f00;         /* highlight color */
+  --bg:#ffffff;
+  --bg-alt:#f5f6fa;
+  --surface:#ffffff;
+  --text:#1c1f2a;
+  --muted:#5d6478;
+  --border:#e3e6ef;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(20,30,60,.08);
+  --max:1160px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#0f1117; --bg-alt:#161923; --surface:#1b1f2b;
+  --text:#eef0f6; --muted:#9aa1b5; --border:#2a2f3d;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
 
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.6;transition:background .3s,color .3s}
+img{max-width:100%;display:block}
+a{color:var(--brand);text-decoration:none}
+h1,h2,h3,h4{line-height:1.2;margin:0 0 .5em}
+p{margin:0 0 1em}
+.container{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
+section{padding:96px 0}
+.section-alt{background:var(--bg-alt)}
+.eyebrow{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--brand);margin-bottom:.75rem}
+.section-head{text-align:center;max-width:640px;margin:0 auto 56px}
+.section-head h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+.section-head p{color:var(--muted);font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.5rem;border-radius:999px;font-weight:600;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .2s,box-shadow .2s;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--brand);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--brand) 35%,transparent)}
+.btn-primary:hover{background:var(--brand-dark)}
+.btn-ghost{border-color:var(--border);color:var(--text);background:transparent}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.placeholder-img{background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 25%,var(--bg-alt)),color-mix(in srgb,var(--accent) 20%,var(--bg-alt)));border-radius:var(--radius);display:grid;place-items:center;color:var(--muted);font-size:.9rem;font-weight:600}
+
+/* ===== Header / Nav ===== */
+header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+header.scrolled{border-color:var(--border)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:.6rem;font-weight:800;font-size:1.25rem;color:var(--text)}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent))}
+.nav-links{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+.nav-links a{color:var(--muted);font-weight:500;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-actions{display:flex;align-items:center;gap:.75rem}
+.icon-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;font-size:1.1rem}
+.menu-toggle{display:none}
+@media (max-width:860px){
+  .menu-toggle{display:grid}
+  .nav-links{position:fixed;inset:72px 0 auto 0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--border);padding:.5rem 1.25rem 1.25rem;transform:translateY(-120%);transition:transform .3s;z-index:-1}
+  .nav-links.open{transform:translateY(0)}
+  .nav-links a{display:block;padding:.85rem 0;border-bottom:1px solid var(--border)}
+  .nav-actions .btn{display:none}
+}
+
+/* ===== Hero ===== */
+.hero{padding:110px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--brand) 18%,transparent),transparent 70%);top:-200px;right:-150px;z-index:-1}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.hero h1{font-size:clamp(2.4rem,5vw,3.8rem);letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(90deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:520px;margin-bottom:2rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-visual{aspect-ratio:4/3.4;box-shadow:var(--shadow)}
+.trust{margin-top:3rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.trust-logos{display:flex;gap:1.5rem;flex-wrap:wrap}
+.trust-logos span{font-weight:800;opacity:.55;letter-spacing:.05em}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:70px}}
+
+/* ===== Stats ===== */
+.stats{padding:0;margin-top:-30px}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stat{padding:2rem;text-align:center;border-right:1px solid var(--border)}
+.stat:last-child{border-right:0}
+.stat strong{display:block;font-size:2.2rem;color:var(--brand)}
+.stat span{color:var(--muted);font-size:.95rem}
+@media (max-width:700px){.stats-grid{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--border)}}
+
+/* ===== Cards / Features ===== */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+@media (max-width:900px){.grid-3{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.grid-3{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--brand) 40%,var(--border))}
+.card-icon{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;font-size:1.5rem;background:color-mix(in srgb,var(--brand) 12%,transparent);margin-bottom:1.25rem}
+.card h3{font-size:1.2rem}
+.card p{color:var(--muted);margin:0}
+
+/* ===== About ===== */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.split .placeholder-img{aspect-ratio:1/1}
+.check-list{list-style:none;padding:0;margin:1.5rem 0 2rem}
+.check-list li{padding-left:2rem;position:relative;margin-bottom:.75rem}
+.check-list li::before{content:"✓";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--brand);color:#fff;font-size:.75rem;display:grid;place-items:center;font-weight:700}
+@media (max-width:860px){.split{grid-template-columns:1fr}}
+
+/* ===== Process ===== */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:step}
+.step{position:relative;padding-top:1rem}
+.step::before{counter-increment:step;content:"0" counter(step);font-size:3rem;font-weight:800;color:color-mix(in srgb,var(--brand) 25%,transparent);display:block;margin-bottom:.5rem}
+.step p{color:var(--muted)}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+
+/* ===== Portfolio ===== */
+.filters{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:2.5rem}
+.filter-btn{padding:.5rem 1.1rem;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--muted);cursor:pointer;font-family:inherit;font-weight:500}
+.filter-btn.active{background:var(--brand);color:#fff;border-color:var(--brand)}
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem}
+.project{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+.project .placeholder-img{aspect-ratio:4/3;border-radius:0;transition:transform .4s}
+.project:hover .placeholder-img{transform:scale(1.05)}
+.project-info{position:absolute;inset:auto 0 0 0;padding:1.25rem;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#fff;transform:translateY(100%);transition:transform .3s}
+.project:hover .project-info{transform:translateY(0)}
+.project-info small{opacity:.8}
+.project.hide{display:none}
+@media (max-width:900px){.portfolio-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.portfolio-grid{grid-template-columns:1fr}}
+
+/* ===== Pricing ===== */
+.billing-toggle{display:flex;justify-content:center;align-items:center;gap:.75rem;margin-bottom:2.5rem;color:var(--muted);font-weight:500}
+.switch{width:52px;height:28px;border-radius:999px;background:var(--border);position:relative;cursor:pointer;border:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .25s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.switch.on{background:var(--brand)}
+.switch.on::after{transform:translateX(24px)}
+.save-badge{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent);padding:.15rem .6rem;border-radius:999px;font-size:.8rem;font-weight:700}
+.price-card{display:flex;flex-direction:column}
+.price-card.featured{border:2px solid var(--brand);position:relative;transform:scale(1.03)}
+.price-card.featured::before{content:"Most popular";position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--brand);color:#fff;font-size:.75rem;font-weight:700;padding:.25rem .9rem;border-radius:999px}
+.price{font-size:2.8rem;font-weight:800;margin:.5rem 0}
+.price small{font-size:1rem;color:var(--muted);font-weight:500}
+.price-card ul{list-style:none;padding:0;margin:1.5rem 0 2rem;flex:1}
+.price-card li{padding:.5rem 0;border-bottom:1px dashed var(--border);color:var(--muted)}
+.price-card li::before{content:"✓ ";color:var(--brand);font-weight:700}
+.price-card .btn{justify-content:center}
+
+/* ===== Testimonials ===== */
+.slider{position:relative;max-width:760px;margin:0 auto;overflow:hidden}
+.slides{display:flex;transition:transform .5s ease}
+.slide{min-width:100%;padding:0 1rem;text-align:center}
+.slide blockquote{font-size:1.35rem;margin:0 0 1.5rem;font-weight:500}
+.person{display:flex;align-items:center;justify-content:center;gap:.9rem}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;display:grid;place-items:center;font-weight:700}
+.person div{text-align:left}
+.person small{color:var(--muted)}
+.dots{display:flex;justify-content:center;gap:.5rem;margin-top:2rem}
+.dot{width:10px;height:10px;border-radius:999px;background:var(--border);border:0;cursor:pointer;transition:width .3s,background .3s}
+.dot.active{width:28px;background:var(--brand)}
+
+/* ===== Team ===== */
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+@media (max-width:900px){.grid-4{grid-template-columns:1fr 1fr}}
+.member{text-align:center}
+.member .placeholder-img{aspect-ratio:1/1;margin-bottom:1rem}
+.member small{color:var(--muted)}
+
+/* ===== FAQ ===== */
+.faq{max-width:780px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;text-align:left;background:none;border:0;padding:1.4rem 0;font-size:1.1rem;font-weight:600;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-family:inherit}
+.faq-q::after{content:"+";font-size:1.5rem;color:var(--brand);transition:transform .3s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;color:var(--muted)}
+.faq-a p{padding-bottom:1.4rem;margin:0}
+
+/* ===== CTA banner ===== */
+.cta-banner{background:linear-gradient(135deg,var(--brand),var(--brand-dark));color:#fff;border-radius:calc(var(--radius) * 1.5);padding:4rem 2rem;text-align:center}
+.cta-banner h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.cta-banner p{opacity:.85;max-width:560px;margin:0 auto 2rem}
+.cta-banner .btn{background:#fff;color:var(--brand)}
+.newsletter{display:flex;gap:.5rem;max-width:460px;margin:0 auto}
+.newsletter input{flex:1;padding:.85rem 1.25rem;border-radius:999px;border:0;font-size:1rem;font-family:inherit}
+
+/* ===== Contact ===== */
+.contact-grid{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem}
+.contact-info .item{display:flex;gap:1rem;margin-bottom:1.5rem}
+.contact-info .card-icon{margin:0;flex-shrink:0}
+.contact-info small{color:var(--muted);display:block}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.4rem}
+.field input,.field textarea,.field select{width:100%;padding:.85rem 1rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,.field select:focus{outline:0;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 15%,transparent)}
+.field textarea{min-height:140px;resize:vertical}
+.field .error{color:#e03131;font-size:.85rem;display:none;margin-top:.3rem}
+.field.invalid input,.field.invalid textarea{border-color:#e03131}
+.field.invalid .error{display:block}
+.form-success{display:none;padding:1rem;border-radius:10px;background:color-mix(in srgb,#2f9e44 15%,transparent);color:#2f9e44;font-weight:600;margin-top:1rem}
+@media (max-width:860px){.contact-grid{grid-template-columns:1fr}form .row{grid-template-columns:1fr}}
+
+/* ===== Footer ===== */
+footer{background:var(--bg-alt);border-top:1px solid var(--border);padding:64px 0 28px;font-size:.95rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:3rem}
+footer h4{font-size:1rem;margin-bottom:1rem}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin-bottom:.6rem}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--brand)}
+footer .about p{color:var(--muted);max-width:320px;margin-top:1rem}
+.socials{display:flex;gap:.6rem;margin-top:1rem}
+.socials a{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;color:var(--muted)}
+@media (max-width:760px){.footer-grid{grid-template-columns:1fr 1fr}}
+
+/* ===== Back to top + reveal ===== */
+.to-top{position:fixed;right:1.5rem;bottom:1.5rem;width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;border:0;cursor:pointer;font-size:1.2rem;box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s;z-index:50}
+.to-top.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header id="header">
+  <div class="container nav">
+    <a href="#home" class="logo"><span class="logo-mark"></span>Brandname</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+      <a href="#contact" class="btn btn-primary">Get started</a>
+      <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="eyebrow">Your tagline goes here</span>
+      <h1>A bold headline that <span>sells your idea</span></h1>
+      <p class="lead">One or two sentences describing what you do, who it's for, and why it matters. Keep it short, clear and benefit-focused.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Start free trial →</a>
+        <a href="#features" class="btn btn-ghost">Learn more</a>
+      </div>
+      <div class="trust">
+        <span>Trusted by teams at</span>
+        <div class="trust-logos"><span>LOGO</span><span>LOGO</span><span>LOGO</span><span>LOGO</span></div>
+      </div>
+    </div>
+    <div class="placeholder-img hero-visual reveal">Hero image / product screenshot</div>
+  </div>
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid reveal">
+      <div class="stat"><strong data-count="1200">0</strong><span>Happy clients</span></div>
+      <div class="stat"><strong data-count="98" data-suffix="%">0</strong><span>Satisfaction rate</span></div>
+      <div class="stat"><strong data-count="15" data-suffix="+">0</strong><span>Years of experience</span></div>
+      <div class="stat"><strong data-count="24" data-suffix="/7">0</strong><span>Support</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Features</span>
+      <h2>Everything you need to succeed</h2>
+      <p>A short supporting line that explains the value of the features below.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal"><div class="card-icon">⚡</div><h3>Lightning fast</h3><p>Describe this feature and the benefit it gives your customers in a sentence or two.</p></div>
+      <div class="card reveal"><div class="card-icon">🔒</div><h3>Secure by default</h3><p>Describe this feature and the benefit it gives your customers in a sentence or two.</p></div>
+      <div class="card reveal"><div class="card-icon">📈</div><h3>Built to scale</h3><p>Describe this feature and the benefit it gives your customers in a sentence or two.</p></div>
+      <div class="card reveal"><div class="card-icon">🎨</div><h3>Beautiful design</h3><p>Describe this feature and the benefit it gives your customers in a sentence or two.</p></div>
+      <div class="card reveal"><div class="card-icon">🔌</div><h3>Easy integrations</h3><p>Describe this feature and the benefit it gives your customers in a sentence or two.</p></div>
+      <div class="card reveal"><div class="card-icon">💬</div><h3>Friendly support</h3><p>Describe this feature and the benefit it gives your customers in a sentence or two.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section-alt">
+  <div class="container split">
+    <div class="placeholder-img reveal">About image</div>
+    <div class="reveal">
+      <span class="eyebrow">About us</span>
+      <h2>Tell your story in a compelling way</h2>
+      <p style="color:var(--muted)">Share how your company started, what drives you, and what makes your approach different. This is a great place to build trust and connect with visitors.</p>
+      <ul class="check-list">
+        <li>A key differentiator or value</li>
+        <li>Another reason customers choose you</li>
+        <li>A promise or guarantee you make</li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Work with us</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section id="process">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>Simple process, great results</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Discover</h3><p>Explain the first step of working with you.</p></div>
+      <div class="step reveal"><h3>Plan</h3><p>Explain the second step of working with you.</p></div>
+      <div class="step reveal"><h3>Build</h3><p>Explain the third step of working with you.</p></div>
+      <div class="step reveal"><h3>Launch</h3><p>Explain the final step and the outcome.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PORTFOLIO ================= -->
+<section id="work" class="section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Our work</span>
+      <h2>Recent projects</h2>
+    </div>
+    <div class="filters reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="web">Web</button>
+      <button class="filter-btn" data-filter="brand">Branding</button>
+      <button class="filter-btn" data-filter="app">Apps</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="project reveal" data-cat="web"><div class="placeholder-img">Project 1</div><div class="project-info"><h4>Project title</h4><small>Web design</small></div></div>
+      <div class="project reveal" data-cat="brand"><div class="placeholder-img">Project 2</div><div class="project-info"><h4>Project title</h4><small>Branding</small></div></div>
+      <div class="project reveal" data-cat="app"><div class="placeholder-img">Project 3</div><div class="project-info"><h4>Project title</h4><small>Mobile app</small></div></div>
+      <div class="project reveal" data-cat="web"><div class="placeholder-img">Project 4</div><div class="project-info"><h4>Project title</h4><small>Web design</small></div></div>
+      <div class="project reveal" data-cat="app"><div class="placeholder-img">Project 5</div><div class="project-info"><h4>Project title</h4><small>Mobile app</small></div></div>
+      <div class="project reveal" data-cat="brand"><div class="placeholder-img">Project 6</div><div class="project-info"><h4>Project title</h4><small>Branding</small></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING ================= -->
+<section id="pricing">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Pricing</span>
+      <h2>Plans for every stage</h2>
+      <p>Simple, transparent pricing. No hidden fees.</p>
+    </div>
+    <div class="billing-toggle reveal">
+      <span>Monthly</span>
+      <button class="switch" id="billingSwitch" aria-label="Toggle yearly billing"></button>
+      <span>Yearly</span><span class="save-badge">Save 20%</span>
+    </div>
+    <div class="grid-3">
+      <div class="card price-card reveal">
+        <h3>Starter</h3><p style="color:var(--muted)">For individuals getting started.</p>
+        <div class="price"><span class="amount" data-monthly="9" data-yearly="7">$9</span><small>/mo</small></div>
+        <ul><li>Feature one</li><li>Feature two</li><li>Feature three</li></ul>
+        <a href="#contact" class="btn btn-ghost">Choose plan</a>
+      </div>
+      <div class="card price-card featured reveal">
+        <h3>Pro</h3><p style="color:var(--muted)">For growing teams.</p>
+        <div class="price"><span class="amount" data-monthly="29" data-yearly="23">$29</span><small>/mo</small></div>
+        <ul><li>Everything in Starter</li><li>Feature four</li><li>Feature five</li><li>Priority support</li></ul>
+        <a href="#contact" class="btn btn-primary">Choose plan</a>
+      </div>
+      <div class="card price-card reveal">
+        <h3>Business</h3><p style="color:var(--muted)">For larger organizations.</p>
+        <div class="price"><span class="amount" data-monthly="79" data-yearly="63">$79</span><small>/mo</small></div>
+        <ul><li>Everything in Pro</li><li>Feature six</li><li>Dedicated manager</li></ul>
+        <a href="#contact" class="btn btn-ghost">Contact sales</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" class="section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Testimonials</span>
+      <h2>What our clients say</h2>
+    </div>
+    <!-- Replace with real quotes from your customers -->
+    <div class="slider reveal">
+      <div class="slides" id="slides">
+        <div class="slide"><blockquote>"Place a real customer testimonial here. Keep it specific and focused on results."</blockquote><div class="person"><div class="avatar">AB</div><div><strong>Customer Name</strong><br><small>Role, Company</small></div></div></div>
+        <div class="slide"><blockquote>"Place a second real testimonial here. Mention a concrete outcome if possible."</blockquote><div class="person"><div class="avatar">CD</div><div><strong>Customer Name</strong><br><small>Role, Company</small></div></div></div>
+        <div class="slide"><blockquote>"Place a third real testimonial here. Short quotes are often the most powerful."</blockquote><div class="person"><div class="avatar">EF</div><div><strong>Customer Name</strong><br><small>Role, Company</small></div></div></div>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TEAM ================= -->
+<section id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Team</span>
+      <h2>Meet the people behind it</h2>
+    </div>
+    <div class="grid-4">
+      <div class="member reveal"><div class="placeholder-img">Photo</div><h3>Team Member</h3><small>Founder & CEO</small></div>
+      <div class="member reveal"><div class="placeholder-img">Photo</div><h3>Team Member</h3><small>Head of Design</small></div>
+      <div class="member reveal"><div class="placeholder-img">Photo</div><h3>Team Member</h3><small>Lead Engineer</small></div>
+      <div class="member reveal"><div class="placeholder-img">Photo</div><h3>Team Member</h3><small>Customer Success</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq" class="section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq reveal">
+      <div class="faq-item"><button class="faq-q">What is your first common question?</button><div class="faq-a"><p>Write a clear, helpful answer here. Anticipate objections and remove friction.</p></div></div>
+      <div class="faq-item"><button class="faq-q">How does billing work?</button><div class="faq-a"><p>Explain your billing cycle, payment methods, and refund policy.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Can I cancel anytime?</button><div class="faq-a"><p>Describe your cancellation policy in plain language.</p></div></div>
+      <div class="faq-item"><button class="faq-q">Do you offer support?</button><div class="faq-a"><p>Describe your support channels and response times.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA / NEWSLETTER ================= -->
+<section>
+  <div class="container">
+    <div class="cta-banner reveal">
+      <h2>Ready to get started?</h2>
+      <p>Join our newsletter for updates, tips and early access to new features.</p>
+      <form class="newsletter" id="newsletterForm">
+        <input type="email" placeholder="Enter your email" required aria-label="Email address">
+        <button class="btn" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section-alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's talk</h2>
+      <p>Have a question or a project in mind? Send us a message.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="item"><div class="card-icon">📍</div><div><strong>Address</strong><small>123 Street Name, City, Country</small></div></div>
+        <div class="item"><div class="card-icon">✉️</div><div><strong>Email</strong><small>hello@example.com</small></div></div>
+        <div class="item"><div class="card-icon">📞</div><div><strong>Phone</strong><small>+1 (555) 000-0000</small></div></div>
+        <div class="item"><div class="card-icon">🕒</div><div><strong>Hours</strong><small>Mon–Fri, 9am–6pm</small></div></div>
+      </div>
+      <!-- Hook up the action attribute to your form handler / backend -->
+      <form class="card reveal" id="contactForm" novalidate>
+        <div class="row">
+          <div class="field"><label for="name">Name</label><input id="name" name="name" required><span class="error">Please enter your name.</span></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" required><span class="error">Please enter a valid email.</span></div>
+        </div>
+        <div class="field"><label for="topic">Topic</label>
+          <select id="topic" name="topic"><option>General inquiry</option><option>New project</option><option>Support</option><option>Partnership</option></select>
+        </div>
+        <div class="field"><label for="message">Message</label><textarea id="message" name="message" required></textarea><span class="error">Please write a message.</span></div>
+        <button class="btn btn-primary" type="submit">Send message</button>
+        <div class="form-success" id="formSuccess">Thanks! Your message has been sent.</div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="about">
+        <a href="#home" class="logo"><span class="logo-mark"></span>Brandname</a>
+        <p>A short sentence about your company and its mission.</p>
+        <div class="socials"><a href="#" aria-label="X">X</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Instagram">IG</a><a href="#" aria-label="YouTube">YT</a></div>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#about">About</a></li><li><a href="#team">Team</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li></ul></div>
+      <div><h4>Product</h4><ul><li><a href="#features">Features</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#">Changelog</a></li></ul></div>
+      <div><h4>Legal</h4><ul><li><a href="#">Privacy policy</a></li><li><a href="#">Terms of service</a></li><li><a href="#">Cookies</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Brandname. All rights reserved.</span>
+      <span>Made with care.</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+// Year
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Theme toggle (remembers choice when storage is available)
+const root = document.documentElement, themeBtn = document.getElementById('themeToggle');
+function setTheme(t){ root.dataset.theme = t; themeBtn.textContent = t === 'dark' ? '☀' : '☾'; try{localStorage.setItem('theme', t)}catch(e){} }
+let saved = null; try{ saved = localStorage.getItem('theme') }catch(e){}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+themeBtn.onclick = () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark');
+
+// Mobile menu
+const navLinks = document.getElementById('navLinks'), menuBtn = document.getElementById('menuToggle');
+menuBtn.onclick = () => { navLinks.classList.toggle('open'); menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰'; };
+navLinks.querySelectorAll('a').forEach(a => a.onclick = () => { navLinks.classList.remove('open'); menuBtn.textContent = '☰'; });
+
+// Header shadow, back-to-top, active link
+const header = document.getElementById('header'), toTop = document.getElementById('toTop');
+const sections = [...document.querySelectorAll('section[id]')];
+window.addEventListener('scroll', () => {
+  const y = scrollY;
+  header.classList.toggle('scrolled', y > 10);
+  toTop.classList.toggle('show', y > 600);
+  let current = '';
+  sections.forEach(s => { if (y >= s.offsetTop - 120) current = s.id; });
+  navLinks.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+});
+toTop.onclick = () => scrollTo({ top: 0 });
+
+// Reveal on scroll
+const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+// Animated counters
+const countIO = new IntersectionObserver(entries => entries.forEach(e => {
+  if (!e.isIntersecting) return;
+  const el = e.target, end = +el.dataset.count, suffix = el.dataset.suffix || '', start = performance.now();
+  (function tick(now){ const p = Math.min((now - start) / 1500, 1); el.textContent = Math.floor(end * (1 - Math.pow(1 - p, 3))).toLocaleString() + suffix; if (p < 1) requestAnimationFrame(tick); })(start);
+  countIO.unobserve(el);
+}), { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => countIO.observe(el));
+
+// Portfolio filter
+document.querySelectorAll('.filter-btn').forEach(btn => btn.onclick = () => {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const f = btn.dataset.filter;
+  document.querySelectorAll('.project').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.cat !== f));
+});
+
+// Pricing toggle
+const sw = document.getElementById('billingSwitch');
+sw.onclick = () => {
+  sw.classList.toggle('on');
+  const yearly = sw.classList.contains('on');
+  document.querySelectorAll('.amount').forEach(a => a.textContent = '$' + (yearly ? a.dataset.yearly : a.dataset.monthly));
+};
+
+// Testimonial slider
+const slides = document.getElementById('slides'), dotsWrap = document.getElementById('dots');
+const count = slides.children.length; let idx = 0, timer;
+for (let i = 0; i < count; i++){ const d = document.createElement('button'); d.className = 'dot'; d.setAttribute('aria-label', 'Slide ' + (i + 1)); d.onclick = () => go(i, true); dotsWrap.appendChild(d); }
+function go(i, user){ idx = i; slides.style.transform = `translateX(-${i * 100}%)`; [...dotsWrap.children].forEach((d, j) => d.classList.toggle('active', j === i)); if (user){ clearInterval(timer); auto(); } }
+function auto(){ timer = setInterval(() => go((idx + 1) % count), 5000); }
+go(0); auto();
+
+// FAQ accordion
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').onclick = () => {
+    const a = item.querySelector('.faq-a'), open = item.classList.toggle('open');
+    a.style.maxHeight = open ? a.scrollHeight + 'px' : 0;
+  };
+});
+
+// Newsletter
+document.getElementById('newsletterForm').onsubmit = e => {
+  e.preventDefault();
+  const f = e.target; f.innerHTML = '<p style="margin:0;font-weight:600">🎉 Thanks for subscribing!</p>';
+};
+
+// Contact form validation (front-end only — connect to your backend)
+document.getElementById('contactForm').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target; let ok = true;
+  form.querySelectorAll('[required]').forEach(input => {
+    const valid = input.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value) : input.value.trim() !== '';
+    input.closest('.field').classList.toggle('invalid', !valid);
+    if (!valid) ok = false;
+  });
+  if (ok){ document.getElementById('formSuccess').style.display = 'block'; form.reset(); }
+};
+</script>
+</body>
+</html>
